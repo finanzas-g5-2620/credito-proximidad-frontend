@@ -62,6 +62,11 @@
                 }
               ]
             },
+            "render": {
+              "define": {
+                "CREDITO_API_BASE_URL": "'https://credito-proximidad-backend.onrender.com/api/v1'"
+              }
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

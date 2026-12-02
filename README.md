@@ -35,6 +35,8 @@ docker compose --env-file .env.deploy -f docker-compose.yml -f docker-compose.de
 
 The frontend Dockerfile builds Angular in Node and serves the result with Nginx on container port 80. The Compose stack handles routing and the backend connection. Follow the [backend deployment guide](https://github.com/finanzas-g5-2620/credito-proximidad-backend/blob/main/docs/deployment.md) for secrets, demo data and HTTPS.
 
+The [Render Blueprint](https://github.com/finanzas-g5-2620/credito-proximidad-backend/blob/main/render.yaml) deploys this frontend as a Static Site. It builds with `npm run build -- --configuration=production,render`, publishes `dist/frontend/browser` and serves Angular routes through `index.html`.
+
 ## Checks and documentation
 
 Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. To run `npm run e2e`, use an isolated Docker stack with the demo clock enabled and point `E2E_BASE_URL` to it. See the [technical documentation](docs/README.md) for the API contract and the end-to-end setup.
